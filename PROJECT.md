@@ -54,7 +54,7 @@ domain so it is not discoverable from the public poker tools site.
 - **Responsive** — viewport `maximum-scale=1.0` prevents iOS auto-zoom on input focus (e.g. tapping the password field) which would otherwise persist after the keyboard closes; `text-size-adjust: 100%` on `body` prevents iOS Accessibility "Larger Text" from inflating text and overflowing the viewport (user pinch-zoom still works on iOS 10+)
 
 ### Design System
-- Dark GitHub-style theme (`--bg-primary: #0d1117`)
+- Navy theme with a light blue accent. All colors are CSS variables in `:root`, and the chart reads them from there
 - Fonts: Outfit (UI) + JetBrains Mono (numbers)
 - Green/red profit coloring
 
