@@ -10,22 +10,21 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #0d1117;
-            --bg-secondary: #161b22;
-            --bg-tertiary: #21262d;
-            --bg-card: #1c2128;
-            --border-color: #30363d;
-            --text-primary: #e6edf3;
-            --text-secondary: #8b949e;
-            --text-muted: #6e7681;
-            --accent-green: #3fb950;
-            --accent-green-dim: rgba(63, 185, 80, 0.15);
-            --accent-red: #f85149;
-            --accent-red-dim: rgba(248, 81, 73, 0.15);
-            --accent-blue: #58a6ff;
-            --accent-purple: #a371f7;
-            --accent-gold: #d4a72c;
-            --accent-gold-dim: rgba(212, 167, 44, 0.15);
+            color-scheme: dark;
+            --bg-primary: #17233d;
+            --bg-secondary: #1c2a49;
+            --bg-tertiary: #2c3d63;
+            --bg-card: #20304f;
+            --border-color: #3a4d78;
+            --text-primary: #f1f5fc;
+            --text-secondary: #adbbd6;
+            --text-muted: #8798ba;
+            --accent-green: #3ee6a8;
+            --accent-green-dim: rgba(62, 230, 168, 0.15);
+            --accent-red: #ff7676;
+            --accent-red-dim: rgba(255, 118, 118, 0.15);
+            --accent-blue: #7cb8ff;
+            --accent-purple: #b9a2ff;
         }
 
         * {
@@ -61,10 +60,7 @@
             font-size: 2rem;
             font-weight: 700;
             margin-bottom: 4px;
-            background: linear-gradient(135deg, var(--accent-gold) 0%, #f0d78c 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--text-primary);
         }
 
         .header p {
@@ -126,7 +122,7 @@
         .date-shortcut.active {
             background: var(--accent-blue);
             border-color: var(--accent-blue);
-            color: white;
+            color: var(--bg-primary);
         }
 
         .filter-group {
@@ -163,7 +159,7 @@
         .filter-group input:focus {
             outline: none;
             border-color: var(--accent-blue);
-            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(124, 184, 255, 0.15);
         }
 
         /* Multiselect dropdown */
@@ -210,7 +206,7 @@
 
         .multiselect.open .multiselect-toggle {
             border-color: var(--accent-blue);
-            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(124, 184, 255, 0.15);
         }
 
         .multiselect-dropdown {
@@ -285,7 +281,7 @@
             align-items: center;
             justify-content: center;
             background: var(--accent-blue);
-            color: white;
+            color: var(--bg-primary);
             font-size: 0.7rem;
             font-weight: 600;
             border-radius: 10px;
@@ -409,7 +405,7 @@
 
         .chart-toggle button.active {
             background: var(--accent-blue);
-            color: white;
+            color: var(--bg-primary);
         }
 
         .chart-toggle button:hover:not(.active) {
@@ -561,7 +557,7 @@
         }
 
         tr:hover td {
-            background: rgba(88, 166, 255, 0.05);
+            background: rgba(124, 184, 255, 0.05);
         }
 
         td.positive {
@@ -596,16 +592,16 @@
 
         .type-badge.tournament {
             background: var(--accent-purple);
-            color: white;
+            color: var(--bg-primary);
         }
 
         .type-badge.cash {
             background: var(--accent-green);
-            color: white;
+            color: var(--bg-primary);
         }
 
         .type-badge.rakeback {
-            background: var(--accent-gold);
+            background: var(--accent-blue);
             color: var(--bg-primary);
         }
 
@@ -680,10 +676,7 @@
         .password-box h2 {
             font-size: 1.5rem;
             margin-bottom: 8px;
-            background: linear-gradient(135deg, var(--accent-gold) 0%, #f0d78c 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--text-primary);
         }
 
         .password-box p {
@@ -712,8 +705,8 @@
 
         .password-input-group input:focus {
             outline: none;
-            border-color: var(--accent-gold);
-            box-shadow: 0 0 0 3px rgba(212, 167, 44, 0.2);
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(124, 184, 255, 0.2);
         }
 
         .password-input-group input.error {
@@ -728,7 +721,7 @@
         }
 
         .password-input-group button {
-            background: linear-gradient(135deg, var(--accent-gold) 0%, #c9952a 100%);
+            background: var(--accent-blue);
             border: none;
             border-radius: 8px;
             padding: 14px 24px;
@@ -742,7 +735,7 @@
 
         .password-input-group button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 20px rgba(212, 167, 44, 0.4);
+            box-shadow: 0 4px 20px rgba(124, 184, 255, 0.4);
         }
 
         /* Loading State */
@@ -759,7 +752,7 @@
             width: 40px;
             height: 40px;
             border: 3px solid var(--border-color);
-            border-top-color: var(--accent-gold);
+            border-top-color: var(--accent-blue);
             border-radius: 50%;
             animation: spin 1s linear infinite;
             margin-bottom: 16px;
@@ -2042,10 +2035,12 @@
             }
 
             // Dynamic colors
-            const greenColor = '#3fb950';
-            const redColor = '#f85149';
-            const greenBg = 'rgba(63, 185, 80, 0.15)';
-            const redBg = 'rgba(248, 81, 73, 0.15)';
+            const theme = getComputedStyle(document.documentElement);
+            const cssColor = name => theme.getPropertyValue(name).trim();
+            const greenColor = cssColor('--accent-green');
+            const redColor = cssColor('--accent-red');
+            const greenBg = cssColor('--accent-green-dim');
+            const redBg = cssColor('--accent-red-dim');
 
             // Custom plugin to draw fill with proper colors
             const customFillPlugin = {
@@ -2164,10 +2159,10 @@
                             display: false
                         },
                         tooltip: {
-                            backgroundColor: '#21262d',
-                            titleColor: '#e6edf3',
-                            bodyColor: '#e6edf3',
-                            borderColor: '#30363d',
+                            backgroundColor: cssColor('--bg-tertiary'),
+                            titleColor: cssColor('--text-primary'),
+                            bodyColor: cssColor('--text-primary'),
+                            borderColor: cssColor('--border-color'),
                             borderWidth: 1,
                             padding: 12,
                             displayColors: false,
@@ -2181,22 +2176,22 @@
                     scales: {
                         x: {
                             grid: {
-                                color: 'rgba(48, 54, 61, 0.5)',
+                                color: cssColor('--bg-tertiary'),
                                 drawBorder: false
                             },
                             ticks: {
-                                color: '#8b949e',
+                                color: cssColor('--text-secondary'),
                                 maxTicksLimit: window.innerWidth <= 768 ? 4 : 10,
                                 maxRotation: 0
                             }
                         },
                         y: {
                             grid: {
-                                color: 'rgba(48, 54, 61, 0.5)',
+                                color: cssColor('--bg-tertiary'),
                                 drawBorder: false
                             },
                             ticks: {
-                                color: '#8b949e',
+                                color: cssColor('--text-secondary'),
                                 callback: function(value) {
                                     return formatCurrency(value).replace(/\.00$/, '');
                                 }
