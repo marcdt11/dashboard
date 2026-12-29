@@ -22,7 +22,7 @@
 - [x] Stakes breakdown and hourly rate
 - [x] Click a session or breakdown tile for full details
 - [x] Stakes added to the page filters, which apply to every section
-- [x] Navy and light blue color scheme, replacing black and gold
+- [x] Gold accents replaced with light blue, black background kept
 
 ### Features (Future)
 _(none planned)_
