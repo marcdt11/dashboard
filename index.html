@@ -788,12 +788,6 @@
             flex-direction: column;
         }
 
-        .hours-note {
-            align-self: center;
-            color: var(--text-secondary);
-            font-size: 0.78rem;
-        }
-
         .group-tabs {
             display: flex;
             background: var(--bg-tertiary);
@@ -818,6 +812,31 @@
             background: var(--accent-blue);
             color: var(--bg-primary);
             font-weight: 600;
+        }
+
+        .session-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .session-filters select {
+            min-width: 0;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px;
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .session-filters select.active {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
         }
 
         /* Details: centered on desktop, bottom sheet on phones */
@@ -1014,17 +1033,13 @@
             }
 
             .filters {
-                order: 1;
                 background: none;
                 border: none;
                 padding: 0;
                 margin-bottom: 14px;
             }
 
-            .stats-grid { order: 2; }
-            .breakdown-section { order: 3; }
-            .chart-section { order: 4; padding: 16px; }
-            .table-section { order: 5; }
+            .chart-section { padding: 16px; margin-bottom: 16px; }
 
             .date-shortcuts {
                 display: grid;
@@ -1108,8 +1123,6 @@
                 order: 1;
             }
 
-            .hours-note { order: 2; grid-column: 1 / -1; }
-
             .stat-label {
                 font-size: 0.7rem;
                 letter-spacing: 0.2px;
@@ -1154,7 +1167,15 @@
                 font-size: 0.8rem;
             }
 
-            .table-info { display: none; }
+            .table-info { order: 1; width: 100%; }
+
+            .session-filters {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                padding: 12px 16px;
+            }
+
+            .session-filters .btn-reset { grid-column: 1 / -1; }
 
             /* Each table row becomes one full-width card row */
             .breakdown-table-wrapper { max-height: none; }
@@ -1359,7 +1380,6 @@
                     <div class="stat-label">Hourly</div>
                     <div class="stat-value" id="hourly">—</div>
                 </div>
-                <div class="hours-note" id="hoursNote" hidden></div>
             </section>
 
             <!-- Chart -->
@@ -1431,6 +1451,13 @@
                         <option value="net:desc">Biggest wins</option>
                         <option value="net:asc">Biggest losses</option>
                     </select>
+                </div>
+                <div class="session-filters" id="sessionFilters">
+                    <select data-field="game" data-all="All games" aria-label="Game"></select>
+                    <select data-field="stakes" data-all="All stakes" aria-label="Stakes"></select>
+                    <select data-field="type" data-all="All types" aria-label="Type"></select>
+                    <select data-field="liveOnline" data-all="Online + live" aria-label="Online or live"></select>
+                    <button type="button" class="btn-reset" id="sessionFiltersClear" hidden>Clear session filters</button>
                 </div>
                 <div class="table-wrapper">
                     <table>
@@ -1966,11 +1993,6 @@
             const hourlyEl = document.getElementById('hourly');
             hourlyEl.innerHTML = hourly === null ? '—' : hourlyHtml(hourly);
             hourlyEl.className = `stat-value ${hourly === null ? 'neutral' : hourly >= 0 ? 'positive' : 'negative'}`;
-
-            const timedCount = filteredSessions.filter(s => s.hours > 0).length;
-            const hoursNote = document.getElementById('hoursNote');
-            hoursNote.hidden = timedCount === 0 || timedCount === filteredSessions.length;
-            hoursNote.textContent = `Hourly uses the ${timedCount.toLocaleString()} of ${filteredSessions.length.toLocaleString()} sessions with hours logged.`;
         }
 
         // Update chart
@@ -2212,13 +2234,43 @@
             });
         }
 
+        // Session history's own filters: they narrow the list only, on top of the
+        // page filters. Each menu offers just the values the other menus allow.
+        function applySessionFilters() {
+            const selects = [...document.querySelectorAll('#sessionFilters select')];
+            const matches = (s, except) => selects.every(sel =>
+                sel === except || !sel.value || s[sel.dataset.field] === sel.value);
+
+            // Drop choices the page filters have ruled out before building the menus
+            selects.forEach(sel => {
+                if (!filteredSessions.some(s => s[sel.dataset.field] === sel.value)) sel.value = '';
+            });
+            if (!filteredSessions.some(s => matches(s))) selects.forEach(sel => { sel.value = ''; });
+
+            selects.forEach(sel => {
+                const { field, all } = sel.dataset;
+                const current = sel.value;
+                const values = [...new Set(filteredSessions.filter(s => matches(s, sel)).map(s => s[field]).filter(Boolean))]
+                    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+                sel.innerHTML = [`<option value="">${all}</option>`,
+                    ...values.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`)].join('');
+                sel.value = current;
+                sel.classList.toggle('active', current !== '');
+            });
+
+            const filtered = selects.some(sel => sel.value);
+            document.getElementById('sessionFiltersClear').hidden = !filtered;
+            return { rows: filteredSessions.filter(s => matches(s)), filtered };
+        }
+
         // Update table
         function updateTable() {
             const tbody = document.getElementById('sessionTableBody');
-            const totalPages = Math.ceil(filteredSessions.length / ROWS_PER_PAGE);
+            const { rows, filtered } = applySessionFilters();
+            const totalPages = Math.ceil(rows.length / ROWS_PER_PAGE);
             const start = (currentPage - 1) * ROWS_PER_PAGE;
             const end = start + ROWS_PER_PAGE;
-            const pageSessions = filteredSessions.slice(start, end);
+            const pageSessions = rows.slice(start, end);
 
             tbody.innerHTML = pageSessions.map(s => `
                 <tr tabindex="0" data-session="${allSessions.indexOf(s)}">
@@ -2251,7 +2303,8 @@
             document.getElementById('nextPage').disabled = currentPage >= totalPages;
 
             // Update table info
-            document.getElementById('tableInfo').textContent = `Showing ${filteredSessions.length.toLocaleString()} sessions`;
+            const rowsNet = rows.reduce((sum, s) => sum + s.net, 0);
+            document.getElementById('tableInfo').innerHTML = `${rows.length.toLocaleString()} session${rows.length === 1 ? '' : 's'}${filtered ? ` · ${moneyHtml(rowsNet, true)}` : ''}`;
 
             // Update sort indicators
             document.querySelectorAll('th[data-sort]').forEach(th => {
@@ -2584,11 +2637,9 @@
             });
 
             document.getElementById('nextPage').addEventListener('click', () => {
-                const totalPages = Math.ceil(filteredSessions.length / ROWS_PER_PAGE);
-                if (currentPage < totalPages) {
-                    currentPage++;
-                    updateTable();
-                }
+                // Disabled on the last page by updateTable()
+                currentPage++;
+                updateTable();
             });
 
             // Breakdown functionality
@@ -2636,6 +2687,17 @@
             document.getElementById('breakdownSort').addEventListener('change', (e) => {
                 [breakdownSortColumn, breakdownSortDirection] = e.target.value.split(':');
                 updateBreakdown();
+            });
+
+            document.getElementById('sessionFilters').addEventListener('change', () => {
+                currentPage = 1;
+                updateTable();
+            });
+
+            document.getElementById('sessionFiltersClear').addEventListener('click', () => {
+                document.querySelectorAll('#sessionFilters select').forEach(sel => { sel.value = ''; });
+                currentPage = 1;
+                updateTable();
             });
 
             document.getElementById('sessionSort').addEventListener('change', (e) => {
