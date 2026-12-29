@@ -21,7 +21,7 @@
 
 - [x] Stakes breakdown and hourly rate
 - [x] Click a session or breakdown tile for full details
-- [x] Session history filters (game, stakes, type, online/live)
+- [x] Stakes added to the page filters, which apply to every section
 
 ### Features (Future)
 _(none planned)_

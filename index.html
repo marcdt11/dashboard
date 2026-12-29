@@ -814,31 +814,6 @@
             font-weight: 600;
         }
 
-        .session-filters {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            padding: 12px 24px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .session-filters select {
-            min-width: 0;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 10px;
-            color: var(--text-primary);
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.85rem;
-            cursor: pointer;
-        }
-
-        .session-filters select.active {
-            border-color: var(--accent-blue);
-            color: var(--accent-blue);
-        }
-
         /* Details: centered on desktop, bottom sheet on phones */
         tbody tr[data-session], tbody tr[data-group-key] {
             cursor: pointer;
@@ -1167,15 +1142,7 @@
                 font-size: 0.8rem;
             }
 
-            .table-info { order: 1; width: 100%; }
-
-            .session-filters {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                padding: 12px 16px;
-            }
-
-            .session-filters .btn-reset { grid-column: 1 / -1; }
+            .table-info { display: none; }
 
             /* Each table row becomes one full-width card row */
             .breakdown-table-wrapper { max-height: none; }
@@ -1338,6 +1305,13 @@
                         </div>
                     </div>
                     <div class="filter-group">
+                        <label>Stakes</label>
+                        <div class="multiselect" id="stakesFilter" data-placeholder="All Stakes">
+                            <button type="button" class="multiselect-toggle">All Stakes</button>
+                            <div class="multiselect-dropdown"></div>
+                        </div>
+                    </div>
+                    <div class="filter-group">
                         <label>Online/Live</label>
                         <div class="multiselect" id="liveOnlineFilter" data-placeholder="All">
                             <button type="button" class="multiselect-toggle">All</button>
@@ -1451,13 +1425,6 @@
                         <option value="net:desc">Biggest wins</option>
                         <option value="net:asc">Biggest losses</option>
                     </select>
-                </div>
-                <div class="session-filters" id="sessionFilters">
-                    <select data-field="game" data-all="All games" aria-label="Game"></select>
-                    <select data-field="stakes" data-all="All stakes" aria-label="Stakes"></select>
-                    <select data-field="type" data-all="All types" aria-label="Type"></select>
-                    <select data-field="liveOnline" data-all="Online + live" aria-label="Online or live"></select>
-                    <button type="button" class="btn-reset" id="sessionFiltersClear" hidden>Clear session filters</button>
                 </div>
                 <div class="table-wrapper">
                     <table>
@@ -1729,6 +1696,8 @@
         }
 
         // Multiselect helpers
+        const BLANK_LABEL = 'Not set';
+
         function buildMultiselect(containerId, values) {
             const container = document.getElementById(containerId);
             const dropdown = container.querySelector('.multiselect-dropdown');
@@ -1769,7 +1738,7 @@
                     applyFilters();
                 });
                 label.appendChild(cb);
-                label.appendChild(document.createTextNode(val));
+                label.appendChild(document.createTextNode(val || BLANK_LABEL));
                 dropdown.appendChild(label);
             });
             updateMultiselectLabel(containerId);
@@ -1800,9 +1769,9 @@
             } else if (checked.length === 0) {
                 toggle.textContent = 'None selected';
             } else if (checked.length === 1) {
-                toggle.textContent = checked[0];
+                toggle.textContent = checked[0] || BLANK_LABEL;
             } else {
-                toggle.textContent = checked[0] + ' ';
+                toggle.textContent = (checked[0] || BLANK_LABEL) + ' ';
                 const badge = document.createElement('span');
                 badge.className = 'multiselect-badge';
                 badge.textContent = '+' + (checked.length - 1);
@@ -1820,15 +1789,16 @@
 
         // Populate filter dropdowns
         function populateFilters() {
-            const types = [...new Set(allSessions.map(s => s.type).filter(t => t))].sort();
-            const subtypes = [...new Set(allSessions.map(s => s.subtype).filter(t => t))].sort();
-            const games = [...new Set(allSessions.map(s => s.game).filter(t => t))].sort();
-            const liveOnline = [...new Set(allSessions.map(s => s.liveOnline).filter(t => t))].sort();
+            // Blank values stay as their own option, so unticking one stake doesn't
+            // also drop every session that has no stakes logged
+            const options = field => [...new Set(allSessions.map(s => s[field]))].sort((a, b) =>
+                (a === '') - (b === '') || a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
 
-            buildMultiselect('typeFilter', types);
-            buildMultiselect('subtypeFilter', subtypes);
-            buildMultiselect('gameFilter', games);
-            buildMultiselect('liveOnlineFilter', liveOnline);
+            buildMultiselect('typeFilter', options('type'));
+            buildMultiselect('subtypeFilter', options('subtype'));
+            buildMultiselect('gameFilter', options('game'));
+            buildMultiselect('stakesFilter', options('stakes'));
+            buildMultiselect('liveOnlineFilter', options('liveOnline'));
 
             // Set date range to year-to-date by default
             if (allSessions.length > 0) {
@@ -1885,18 +1855,20 @@
                 type: getMultiselectValues('typeFilter'),
                 subtype: getMultiselectValues('subtypeFilter'),
                 game: getMultiselectValues('gameFilter'),
+                stakes: getMultiselectValues('stakesFilter'),
                 liveOnline: getMultiselectValues('liveOnlineFilter')
             };
             const idToKey = {
                 typeFilter: 'type',
                 subtypeFilter: 'subtype',
                 gameFilter: 'game',
+                stakesFilter: 'stakes',
                 liveOnlineFilter: 'liveOnline'
             };
 
             for (const [id, key] of Object.entries(idToKey)) {
                 const available = new Set(
-                    filterExcluding(dateSessions, filterMap, key).map(s => s[key]).filter(v => v)
+                    filterExcluding(dateSessions, filterMap, key).map(s => s[key])
                 );
                 const container = document.getElementById(id);
                 container.querySelectorAll('.multiselect-option').forEach(opt => {
@@ -1917,6 +1889,7 @@
             const type = getMultiselectValues('typeFilter');
             const subtype = getMultiselectValues('subtypeFilter');
             const game = getMultiselectValues('gameFilter');
+            const stakes = getMultiselectValues('stakesFilter');
             const liveOnline = getMultiselectValues('liveOnlineFilter');
 
             filteredSessions = allSessions.filter(s => {
@@ -1929,13 +1902,14 @@
                 if (type !== 'all' && !type.includes(s.type)) return false;
                 if (subtype !== 'all' && !subtype.includes(s.subtype)) return false;
                 if (game !== 'all' && !game.includes(s.game)) return false;
+                if (stakes !== 'all' && !stakes.includes(s.stakes)) return false;
                 if (liveOnline !== 'all' && !liveOnline.includes(s.liveOnline)) return false;
                 return true;
             });
 
             updateAvailableOptions();
 
-            const activeCount = [type, subtype, game, liveOnline].filter(v => v !== 'all').length;
+            const activeCount = [type, subtype, game, stakes, liveOnline].filter(v => v !== 'all').length;
             document.getElementById('filtersToggle').textContent = activeCount ? `Filters (${activeCount})` : 'Filters';
 
             currentPage = 1;
@@ -2234,43 +2208,13 @@
             });
         }
 
-        // Session history's own filters: they narrow the list only, on top of the
-        // page filters. Each menu offers just the values the other menus allow.
-        function applySessionFilters() {
-            const selects = [...document.querySelectorAll('#sessionFilters select')];
-            const matches = (s, except) => selects.every(sel =>
-                sel === except || !sel.value || s[sel.dataset.field] === sel.value);
-
-            // Drop choices the page filters have ruled out before building the menus
-            selects.forEach(sel => {
-                if (!filteredSessions.some(s => s[sel.dataset.field] === sel.value)) sel.value = '';
-            });
-            if (!filteredSessions.some(s => matches(s))) selects.forEach(sel => { sel.value = ''; });
-
-            selects.forEach(sel => {
-                const { field, all } = sel.dataset;
-                const current = sel.value;
-                const values = [...new Set(filteredSessions.filter(s => matches(s, sel)).map(s => s[field]).filter(Boolean))]
-                    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
-                sel.innerHTML = [`<option value="">${all}</option>`,
-                    ...values.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`)].join('');
-                sel.value = current;
-                sel.classList.toggle('active', current !== '');
-            });
-
-            const filtered = selects.some(sel => sel.value);
-            document.getElementById('sessionFiltersClear').hidden = !filtered;
-            return { rows: filteredSessions.filter(s => matches(s)), filtered };
-        }
-
         // Update table
         function updateTable() {
             const tbody = document.getElementById('sessionTableBody');
-            const { rows, filtered } = applySessionFilters();
-            const totalPages = Math.ceil(rows.length / ROWS_PER_PAGE);
+            const totalPages = Math.ceil(filteredSessions.length / ROWS_PER_PAGE);
             const start = (currentPage - 1) * ROWS_PER_PAGE;
             const end = start + ROWS_PER_PAGE;
-            const pageSessions = rows.slice(start, end);
+            const pageSessions = filteredSessions.slice(start, end);
 
             tbody.innerHTML = pageSessions.map(s => `
                 <tr tabindex="0" data-session="${allSessions.indexOf(s)}">
@@ -2303,8 +2247,7 @@
             document.getElementById('nextPage').disabled = currentPage >= totalPages;
 
             // Update table info
-            const rowsNet = rows.reduce((sum, s) => sum + s.net, 0);
-            document.getElementById('tableInfo').innerHTML = `${rows.length.toLocaleString()} session${rows.length === 1 ? '' : 's'}${filtered ? ` · ${moneyHtml(rowsNet, true)}` : ''}`;
+            document.getElementById('tableInfo').textContent = `Showing ${filteredSessions.length.toLocaleString()} sessions`;
 
             // Update sort indicators
             document.querySelectorAll('th[data-sort]').forEach(th => {
@@ -2532,6 +2475,7 @@
                 resetMultiselect('typeFilter');
                 resetMultiselect('subtypeFilter');
                 resetMultiselect('gameFilter');
+                resetMultiselect('stakesFilter');
                 resetMultiselect('liveOnlineFilter');
                 clearActiveDateShortcut();
                 applyFilters();
@@ -2687,17 +2631,6 @@
             document.getElementById('breakdownSort').addEventListener('change', (e) => {
                 [breakdownSortColumn, breakdownSortDirection] = e.target.value.split(':');
                 updateBreakdown();
-            });
-
-            document.getElementById('sessionFilters').addEventListener('change', () => {
-                currentPage = 1;
-                updateTable();
-            });
-
-            document.getElementById('sessionFiltersClear').addEventListener('click', () => {
-                document.querySelectorAll('#sessionFilters select').forEach(sel => { sel.value = ''; });
-                currentPage = 1;
-                updateTable();
             });
 
             document.getElementById('sessionSort').addEventListener('change', (e) => {
