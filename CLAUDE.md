@@ -26,6 +26,9 @@
 7. You create Cursor prompts for each phase, asking Cursor to return a status report on what changes it makes in each phase so that you can catch mistakes
 8. I will pass on the phase prompts to Cursor and return the status reports
 
+**GitHub:**
+- I do not want to do any GitHub actions. You do all of the pushing, pull requests and merging. Never ask me to merge.
+
 ## This Repo
 - **`marcdt11/dashboard`** → served at `dashboard.marctorrence.com` (GitHub Pages, `main` branch, root path).
 - Deliberately separate from the `marcdt11/poker` repo (`poker.marctorrence.com`) so the dashboard is not discoverable from the public poker tools site.

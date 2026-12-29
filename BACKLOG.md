@@ -19,8 +19,11 @@
 - [x] Mobile refresh: results visible at a glance, no sideways scrolling, collapsible filters, breakdown tabs with win/loss bars
 - [x] Fixed session notes never showing (dashboard read a blank column; now found by header name)
 
+- [x] Stakes breakdown and hourly rate
+- [x] Click a session or breakdown tile for full details
+
 ### Features (Future)
-- Stakes breakdown and hourly rate (sheet already has Stakes and Hours columns)
+_(none planned)_
 
 ### Bugs
 _(none known)_
