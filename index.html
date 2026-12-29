@@ -321,7 +321,7 @@
         /* Stats Grid */
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            grid-template-columns: repeat(4, 1fr);
             gap: 16px;
             margin-bottom: 24px;
         }
@@ -788,6 +788,12 @@
             flex-direction: column;
         }
 
+        .hours-note {
+            align-self: center;
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+        }
+
         .group-tabs {
             display: flex;
             background: var(--bg-tertiary);
@@ -811,6 +817,140 @@
         .group-tabs button.active {
             background: var(--accent-blue);
             color: var(--bg-primary);
+            font-weight: 600;
+        }
+
+        /* Details: centered on desktop, bottom sheet on phones */
+        tbody tr[data-session], tbody tr[data-group-key] {
+            cursor: pointer;
+        }
+
+        tbody tr:focus-visible, .detail-item:focus-visible {
+            outline: 2px solid var(--accent-blue);
+            outline-offset: -2px;
+        }
+
+        body:has(.detail[open]) {
+            overflow: hidden;
+        }
+
+        .detail {
+            margin: auto;
+            width: min(520px, calc(100vw - 32px));
+            max-height: 85vh;
+            max-height: 85dvh;
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            color: var(--text-primary);
+        }
+
+        .detail[open] {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail::backdrop {
+            background: rgba(0, 0, 0, 0.65);
+        }
+
+        .detail-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 12px 12px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .detail-head h2 {
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: anywhere;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .detail-btn {
+            min-width: 44px;
+            min-height: 44px;
+            background: none;
+            border: none;
+            color: var(--accent-blue);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .detail-body {
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding: 16px 20px max(20px, env(safe-area-inset-bottom));
+        }
+
+        .detail-net {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.2rem;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .detail .positive { color: var(--accent-green); }
+        .detail .negative { color: var(--accent-red); }
+
+        .detail-facts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 16px;
+            margin-top: 16px;
+        }
+
+        .detail-facts dt {
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+        }
+
+        .detail-facts dd {
+            overflow-wrap: anywhere;
+        }
+
+        .detail-facts .wide {
+            grid-column: 1 / -1;
+        }
+
+        .detail-list-title {
+            margin: 20px 0 4px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            min-height: 48px;
+            padding: 8px 0;
+            background: none;
+            border: none;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .detail-item small {
+            display: block;
+            color: var(--text-secondary);
+        }
+
+        .detail-item b {
+            flex-shrink: 0;
+            font-family: 'JetBrains Mono', monospace;
             font-weight: 600;
         }
 
@@ -852,6 +992,14 @@
             .chart-header {
                 flex-direction: column;
                 align-items: flex-start;
+            }
+
+            .detail {
+                width: 100%;
+                max-width: 100%;
+                margin: auto 0 0;
+                border-width: 1px 0 0;
+                border-radius: 16px 16px 0 0;
             }
 
             /* At-a-glance mobile layout: result first, no sideways scrolling */
@@ -930,7 +1078,7 @@
             }
 
             .stats-grid {
-                grid-template-columns: repeat(6, 1fr);
+                grid-template-columns: repeat(4, 1fr);
                 gap: 14px 8px;
                 background: var(--bg-card);
                 border: 1px solid var(--border-color);
@@ -940,7 +1088,6 @@
             }
 
             .stat-card {
-                grid-column: span 2;
                 background: none;
                 border: none;
                 padding: 0;
@@ -957,14 +1104,19 @@
             }
 
             .stat-card.stat-volume {
-                grid-column: span 3;
+                grid-column: span 2;
                 order: 1;
             }
 
+            .hours-note { order: 2; grid-column: 1 / -1; }
+
             .stat-label {
                 font-size: 0.7rem;
+                letter-spacing: 0.2px;
                 margin-bottom: 2px;
             }
+
+            .stat-value { font-size: 1.05rem; }
 
             .stat-net .stat-value {
                 font-size: 2.5rem;
@@ -988,7 +1140,7 @@
             .breakdown-controls { width: 100%; }
             .breakdown-controls > label { display: none; }
             .group-tabs { width: 100%; }
-            .group-tabs button { padding: 10px 4px; font-size: 0.8rem; }
+            .group-tabs button { flex: 1 1 auto; padding: 10px 3px; font-size: 0.78rem; }
 
             .m-sort {
                 display: block;
@@ -1086,6 +1238,11 @@
                 width: 1px;
                 background: var(--text-muted);
             }
+        }
+
+        @media (max-width: 360px) {
+            .stat-card { grid-column: span 2; }
+            .group-tabs button { font-size: 0.7rem; }
         }
     </style>
 </head>
@@ -1198,6 +1355,11 @@
                     <div class="stat-label">Win Rate</div>
                     <div class="stat-value neutral" id="winRate">0%</div>
                 </div>
+                <div class="stat-card">
+                    <div class="stat-label">Hourly</div>
+                    <div class="stat-value" id="hourly">—</div>
+                </div>
+                <div class="hours-note" id="hoursNote" hidden></div>
             </section>
 
             <!-- Chart -->
@@ -1224,11 +1386,13 @@
                         <option value="sessions:desc">Most sessions</option>
                         <option value="roi:desc">Highest ROI</option>
                         <option value="winrate:desc">Highest win rate</option>
+                        <option value="hourly:desc">Highest hourly</option>
                     </select>
                     <div class="breakdown-controls">
                         <label>Group by:</label>
                         <div class="group-tabs" id="breakdownTabs">
                             <button type="button" data-group="game" class="active">Game</button>
+                            <button type="button" data-group="stakes">Stakes</button>
                             <button type="button" data-group="type">Type</button>
                             <button type="button" data-group="subtype">Sub-type</button>
                             <button type="button" data-group="liveOnline">Online/Live</button>
@@ -1246,6 +1410,7 @@
                                 <th data-breakdown-sort="net">Net</th>
                                 <th data-breakdown-sort="roi">ROI</th>
                                 <th data-breakdown-sort="winrate">Win Rate</th>
+                                <th data-breakdown-sort="hourly">Hourly</th>
                             </tr>
                         </thead>
                         <tbody id="breakdownTableBody">
@@ -1294,6 +1459,16 @@
             </section>
         </div>
     </div>
+
+    <!-- Session / breakdown details -->
+    <dialog id="detailDialog" class="detail" aria-labelledby="detailTitle">
+        <div class="detail-head">
+            <button type="button" id="detailBack" class="detail-btn" hidden>← Back</button>
+            <h2 id="detailTitle"></h2>
+            <button type="button" id="detailClose" class="detail-btn" aria-label="Close">✕</button>
+        </div>
+        <div class="detail-body" id="detailBody"></div>
+    </dialog>
 
     <script>
         // Password Protection
@@ -1417,6 +1592,18 @@
             return `<span class="money-full">${formatCurrency(num)}</span><span class="money-short">${plus}${short}</span>`;
         }
 
+        function hourlyHtml(rate) {
+            const whole = formatCurrency(Math.round(rate) || 0).replace(/\.00$/, '');
+            return `<span class="money-full">${formatCurrency(rate)}</span><span class="money-short">${Math.round(rate) > 0 ? '+' : ''}${whole}</span>`;
+        }
+
+        // Net per hour over sessions with logged hours only; null if there are none
+        function hourlyRate(sessions) {
+            const timed = sessions.filter(s => s.hours > 0);
+            const hours = timed.reduce((sum, s) => sum + s.hours, 0);
+            return hours > 0 ? timed.reduce((sum, s) => sum + s.net, 0) / hours : null;
+        }
+
         function escapeHtml(str) {
             return str.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
         }
@@ -1458,7 +1645,10 @@
             const lines = normalizedCsv.split('\n');
             const sessions = [];
             // Found by name: the sheet's columns have moved before
-            const notesCol = lines[0].split(',').findIndex(h => h.trim().toLowerCase() === 'notes');
+            const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+            const notesCol = headers.indexOf('notes');
+            const stakesCol = headers.indexOf('stakes');
+            const hoursCol = headers.indexOf('hours');
 
             for (let i = 1; i < lines.length; i++) {
                 const line = lines[i];
@@ -1501,6 +1691,9 @@
                     inFor: inFor,
                     outFor: outFor,
                     net: outFor - inFor,
+                    stakes: (values[stakesCol] || '').trim(),
+                    variant: (values[headers.indexOf('variant')] || '').trim(),
+                    hours: parseFloat(values[hoursCol]) || 0,
                     notes: (values[notesCol] || '').trim()
                 });
             }
@@ -1768,6 +1961,16 @@
 
             document.getElementById('sessionCount').textContent = filteredSessions.length.toLocaleString();
             document.getElementById('winRate').textContent = `${winRate.toFixed(1)}%`;
+
+            const hourly = hourlyRate(filteredSessions);
+            const hourlyEl = document.getElementById('hourly');
+            hourlyEl.innerHTML = hourly === null ? '—' : hourlyHtml(hourly);
+            hourlyEl.className = `stat-value ${hourly === null ? 'neutral' : hourly >= 0 ? 'positive' : 'negative'}`;
+
+            const timedCount = filteredSessions.filter(s => s.hours > 0).length;
+            const hoursNote = document.getElementById('hoursNote');
+            hoursNote.hidden = timedCount === 0 || timedCount === filteredSessions.length;
+            hoursNote.textContent = `Hourly uses the ${timedCount.toLocaleString()} of ${filteredSessions.length.toLocaleString()} sessions with hours logged.`;
         }
 
         // Update chart
@@ -2018,7 +2221,7 @@
             const pageSessions = filteredSessions.slice(start, end);
 
             tbody.innerHTML = pageSessions.map(s => `
-                <tr>
+                <tr tabindex="0" data-session="${allSessions.indexOf(s)}">
                     <td>${formatDate(s.date)}</td>
                     <td><span class="type-badge ${s.type.toLowerCase()}">${s.type}</span></td>
                     <td>${s.subtype || '—'}</td>
@@ -2059,6 +2262,90 @@
             });
         }
 
+        // Name of the breakdown group a session belongs to
+        function groupKey(s, groupBy) {
+            // Only cash games have stakes, so other types group under their own name
+            if (groupBy === 'stakes' && !s.stakes) {
+                return s.type === 'Cash' ? 'Cash, no stakes logged' : s.type || '(empty)';
+            }
+            return s[groupBy] || '(empty)';
+        }
+
+        // Details dialog
+        const detailDialog = document.getElementById('detailDialog');
+        const detailBody = document.getElementById('detailBody');
+        let detailGroup = null; // group to return to from one of its sessions
+
+        const netClass = num => num >= 0 ? 'positive' : 'negative';
+        const signedMoney = num => `${num > 0 ? '+' : ''}${formatCurrency(num)}`;
+
+        function renderDetail(title, net, facts, extra = '') {
+            document.getElementById('detailTitle').textContent = title;
+            detailBody.innerHTML = `
+                <div class="detail-net ${netClass(net)}">${signedMoney(net)}</div>
+                <dl class="detail-facts">${facts.filter(([, value]) => value).map(([label, value]) =>
+                    `<div${label === 'Notes' ? ' class="wide"' : ''}><dt>${label}</dt><dd>${escapeHtml(String(value))}</dd></div>`).join('')}</dl>
+                ${extra}`;
+            if (!detailDialog.open) detailDialog.showModal();
+            detailBody.scrollTop = 0;
+        }
+
+        function showSession(session, fromGroup = null) {
+            const s = session;
+            detailGroup = fromGroup;
+            document.getElementById('detailBack').hidden = !fromGroup;
+            const rate = hourlyRate([s]);
+            renderDetail(s.game || s.subtype || s.type || 'Session', s.net, [
+                ['Date', formatDate(s.date)],
+                ['Session', `#${s.session}`],
+                ['Buy-in', formatCurrency(s.inFor)],
+                ['Cashout', formatCurrency(s.outFor)],
+                ['ROI', s.inFor > 0 && `${(s.net / s.inFor * 100).toFixed(1)}%`],
+                ['Type', s.type],
+                ['Sub-type', s.subtype],
+                ['Online/Live', s.liveOnline],
+                ['Stakes', s.stakes],
+                ['Variant', s.variant],
+                ['Hours', s.hours > 0 && s.hours.toFixed(2)],
+                ['Hourly', rate !== null && `${signedMoney(rate)}/hr`],
+                ['Notes', s.notes]
+            ]);
+        }
+
+        function showGroup(name) {
+            const groupBy = document.querySelector('#breakdownTabs .active').dataset.group;
+            const list = filteredSessions.filter(s => groupKey(s, groupBy) === name).sort((a, b) => b.date - a.date);
+            if (list.length === 0) return;
+
+            detailGroup = null;
+            document.getElementById('detailBack').hidden = true;
+            const sum = field => list.reduce((total, s) => total + s[field], 0);
+            const nets = list.map(s => s.net);
+            const buyins = sum('inFor');
+            const net = sum('net');
+            const timed = list.filter(s => s.hours > 0).length;
+            const rate = hourlyRate(list);
+
+            renderDetail(name, net, [
+                ['Sessions', list.length.toLocaleString()],
+                ['Win rate', `${(nets.filter(n => n > 0).length / list.length * 100).toFixed(1)}%`],
+                ['Buy-ins', formatCurrency(buyins)],
+                ['Cashouts', formatCurrency(sum('outFor'))],
+                ['ROI', buyins > 0 && `${(net / buyins * 100).toFixed(1)}%`],
+                ['Average result', signedMoney(net / list.length)],
+                ['Best session', signedMoney(Math.max(...nets))],
+                ['Worst session', signedMoney(Math.min(...nets))],
+                ['Hourly', rate !== null && `${signedMoney(rate)}/hr`],
+                ['Hours', rate !== null && `${sum('hours').toFixed(1)} (${timed} of ${list.length} sessions)`]
+            ], `
+                <h3 class="detail-list-title">Sessions, newest first</h3>
+                ${list.map(s => `
+                    <button type="button" class="detail-item" data-session-index="${allSessions.indexOf(s)}">
+                        <span>${formatDate(s.date)}<small>${escapeHtml([groupBy !== 'game' && s.game, s.stakes, s.type].filter(Boolean).join(' · '))}</small></span>
+                        <b class="${netClass(s.net)}">${signedMoney(s.net)}</b>
+                    </button>`).join('')}`);
+        }
+
         // Update breakdown table
         function updateBreakdown() {
             const groupBy = document.querySelector('#breakdownTabs .active').dataset.group;
@@ -2067,18 +2354,13 @@
             // Group sessions by selected dimension
             const groups = {};
             filteredSessions.forEach(s => {
-                let key;
-                switch (groupBy) {
-                    case 'game': key = s.game || '(empty)'; break;
-                    case 'type': key = s.type || '(empty)'; break;
-                    case 'subtype': key = s.subtype || '(empty)'; break;
-                    case 'liveOnline': key = s.liveOnline || '(empty)'; break;
-                }
-                
+                const key = groupKey(s, groupBy);
+
                 if (!groups[key]) {
-                    groups[key] = { sessions: 0, buyins: 0, cashouts: 0, wins: 0 };
+                    groups[key] = { sessions: 0, buyins: 0, cashouts: 0, wins: 0, list: [] };
                 }
                 groups[key].sessions++;
+                groups[key].list.push(s);
                 groups[key].buyins += s.inFor;
                 groups[key].cashouts += s.outFor;
                 if (s.net > 0) groups[key].wins++;
@@ -2092,13 +2374,17 @@
                 cashouts: data.cashouts,
                 net: data.cashouts - data.buyins,
                 roi: data.buyins > 0 ? ((data.cashouts - data.buyins) / data.buyins) * 100 : 0,
-                winrate: data.sessions > 0 ? (data.wins / data.sessions) * 100 : 0
+                winrate: data.sessions > 0 ? (data.wins / data.sessions) * 100 : 0,
+                hourly: hourlyRate(data.list)
             }));
             
             // Sort
             breakdownData.sort((a, b) => {
                 let aVal = a[breakdownSortColumn];
                 let bVal = b[breakdownSortColumn];
+
+                // Groups with no hourly rate always go last
+                if (aVal === null || bVal === null) return (aVal === null) - (bVal === null);
                 
                 if (typeof aVal === 'string') {
                     aVal = aVal.toLowerCase();
@@ -2118,7 +2404,7 @@
 
             // Render
             tbody.innerHTML = breakdownData.map(row => `
-                <tr>
+                <tr tabindex="0" data-group-key="${escapeHtml(row.name)}">
                     <td>${row.name}</td>
                     <td>${row.sessions.toLocaleString()}</td>
                     <td class="money">${formatCurrency(row.buyins)}</td>
@@ -2126,6 +2412,7 @@
                     <td class="money ${row.net >= 0 ? 'positive' : 'negative'}">${formatCurrency(row.net)}</td>
                     <td class="${row.roi >= 0 ? 'positive' : 'negative'}">${row.roi >= 0 ? '+' : ''}${row.roi.toFixed(1)}%</td>
                     <td>${row.winrate.toFixed(1)}%</td>
+                    <td class="money ${row.hourly === null ? '' : row.hourly >= 0 ? 'positive' : 'negative'}">${row.hourly === null ? '—' : formatCurrency(row.hourly)}</td>
                     <td class="m-row">
                         <div class="m-line">
                             <span class="m-name">${escapeHtml(row.name)}</span>
@@ -2135,7 +2422,7 @@
                             <span class="m-zero" style="left: ${zeroPct}%"></span>
                             <span class="m-bar ${row.net >= 0 ? 'positive' : 'negative'}" style="${row.net >= 0 ? `left: ${zeroPct}%` : `right: ${100 - zeroPct}%`}; width: ${Math.abs(row.net) / span * 100}%"></span>
                         </div>
-                        <div class="m-sub">${row.sessions.toLocaleString()} session${row.sessions === 1 ? '' : 's'} · ${Math.round(row.roi) > 0 ? '+' : ''}${Math.round(row.roi) || 0}% ROI · ${row.winrate.toFixed(0)}% won</div>
+                        <div class="m-sub">${row.sessions.toLocaleString()} session${row.sessions === 1 ? '' : 's'} · ${Math.round(row.roi) > 0 ? '+' : ''}${Math.round(row.roi) || 0}% ROI · ${row.winrate.toFixed(0)}% won${row.hourly === null ? '' : ` · ${hourlyHtml(row.hourly)}/hr`}</div>
                     </td>
                 </tr>
             `).join('');
@@ -2316,6 +2603,33 @@
             document.getElementById('breakdownShowAll').addEventListener('click', () => {
                 document.querySelector('.breakdown-section').classList.toggle('expanded');
                 updateBreakdown();
+            });
+
+            // Details dialog
+            const openRow = (e) => {
+                const row = e.target.closest('tr');
+                if (!row) return;
+                if (row.dataset.session) showSession(allSessions[row.dataset.session]);
+                else showGroup(row.dataset.groupKey);
+            };
+            ['sessionTableBody', 'breakdownTableBody'].forEach(id => {
+                const body = document.getElementById(id);
+                body.addEventListener('click', openRow);
+                body.addEventListener('keydown', (e) => {
+                    if (e.key !== 'Enter' && e.key !== ' ') return;
+                    e.preventDefault();
+                    openRow(e);
+                });
+            });
+            detailBody.addEventListener('click', (e) => {
+                const item = e.target.closest('.detail-item');
+                if (!item) return;
+                showSession(allSessions[item.dataset.sessionIndex], document.getElementById('detailTitle').textContent);
+            });
+            document.getElementById('detailBack').addEventListener('click', () => showGroup(detailGroup));
+            document.getElementById('detailClose').addEventListener('click', () => detailDialog.close());
+            detailDialog.addEventListener('click', (e) => {
+                if (e.target === detailDialog) detailDialog.close(); // backdrop
             });
 
             // Mobile sort menus and filter panel

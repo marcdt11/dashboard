@@ -36,7 +36,7 @@ domain so it is not discoverable from the public poker tools site.
 ### Data Source
 - Published Google Sheet CSV fetched client-side
 - **Direct fetch first** — the published endpoint sends `Access-Control-Allow-Origin: *`, so the browser fetches it directly. The CORS proxy chain (allorigins → corsproxy.io → api.codetabs.com) is now only a fallback if the direct fetch ever fails.
-- Notes are located by the `Notes` header name, because the sheet's columns have moved before; other columns are still read by position
+- Stakes, hours, variant and notes are located by header name, because the sheet's columns have moved before; other columns are still read by position
 - Cache-busting query param appended to each request
 - Fetch kicks off on script load (parallel with the password gate) rather than after submit, so data is ready by the time the user enters the password — `csvPromise` is created at module scope and awaited inside `init()`
 
@@ -44,10 +44,11 @@ domain so it is not discoverable from the public poker tools site.
 - Simple password gate stored in `sessionStorage` (password hardcoded in source — not secure, just a casual gate)
 
 ### Features
-- **KPI Cards** — Total buy-ins, total cashouts, net profit/loss, ROI, session count, win rate
+- **KPI Cards** — Total buy-ins, total cashouts, net profit/loss, ROI, session count, win rate, hourly rate. Hourly counts only sessions with hours logged (`hourlyRate()`), and a note says how many that is
 - **Cumulative Profit Chart** — Chart.js line chart with toggle between cumulative profit and hourly rate views
 - **Filters** — Multiselect dropdowns for location, stakes, game type + date range inputs. Dropdowns show only options available given other active filters. Select all/none controls.
-- **Performance Breakdown** — Results grouped by game, type, sub-type or online/live (tabs), sortable
+- **Performance Breakdown** — Results grouped by game, stakes, type, sub-type or online/live (tabs), sortable. In the stakes view, sessions without stakes group under their type (`groupKey()`)
+- **Details dialog** — Clicking a session or breakdown row opens one shared `<dialog>` (bottom sheet on phones). A breakdown group also lists its sessions, each of which opens with a Back button
 - **Session Table** — Paginated (25 rows), sortable, showing date, type, sub-type, game, online/live, in for, out for, net, notes
 - **Mobile layout (≤768px)** — Order is date shortcuts, summary card, breakdown, chart, sessions. Filters collapse behind a button. `updateTable()` and `updateBreakdown()` add one `td.m-row` card to each row; CSS shows that card on phones and the normal cells on desktop, so nothing scrolls sideways. Breakdown lists 8 groups until "Show all". Amounts of $100+ show as whole dollars (`moneyHtml()`)
 - **Responsive** — viewport `maximum-scale=1.0` prevents iOS auto-zoom on input focus (e.g. tapping the password field) which would otherwise persist after the keyboard closes; `text-size-adjust: 100%` on `body` prevents iOS Accessibility "Larger Text" from inflating text and overflowing the viewport (user pinch-zoom still works on iOS 10+)
