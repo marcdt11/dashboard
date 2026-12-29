@@ -44,13 +44,13 @@ domain so it is not discoverable from the public poker tools site.
 - Simple password gate stored in `sessionStorage` (password hardcoded in source — not secure, just a casual gate)
 
 ### Features
-- **KPI Cards** — Total buy-ins, total cashouts, net profit/loss, ROI, session count, win rate, hourly rate. Hourly counts only sessions with hours logged (`hourlyRate()`), and a note says how many that is
+- **KPI Cards** — Total buy-ins, total cashouts, net profit/loss, ROI, session count, win rate, hourly rate. Hourly counts only sessions with hours logged (`hourlyRate()`)
 - **Cumulative Profit Chart** — Chart.js line chart with toggle between cumulative profit and hourly rate views
 - **Filters** — Multiselect dropdowns for location, stakes, game type + date range inputs. Dropdowns show only options available given other active filters. Select all/none controls.
 - **Performance Breakdown** — Results grouped by game, stakes, type, sub-type or online/live (tabs), sortable. In the stakes view, sessions without stakes group under their type (`groupKey()`)
 - **Details dialog** — Clicking a session or breakdown row opens one shared `<dialog>` (bottom sheet on phones). A breakdown group also lists its sessions, each of which opens with a Back button
-- **Session Table** — Paginated (25 rows), sortable, showing date, type, sub-type, game, online/live, in for, out for, net, notes
-- **Mobile layout (≤768px)** — Order is date shortcuts, summary card, breakdown, chart, sessions. Filters collapse behind a button. `updateTable()` and `updateBreakdown()` add one `td.m-row` card to each row; CSS shows that card on phones and the normal cells on desktop, so nothing scrolls sideways. Breakdown lists 8 groups until "Show all". Amounts of $100+ show as whole dollars (`moneyHtml()`)
+- **Session Table** — Paginated (25 rows), sortable, showing date, type, sub-type, game, online/live, in for, out for, net, notes. Has its own game, stakes, type and online/live menus (`applySessionFilters()`) that narrow only this list, on top of the page filters
+- **Mobile layout (≤768px)** — Same section order as desktop: date shortcuts, summary card, chart, breakdown, sessions. Filters collapse behind a button. `updateTable()` and `updateBreakdown()` add one `td.m-row` card to each row; CSS shows that card on phones and the normal cells on desktop, so nothing scrolls sideways. Breakdown lists 8 groups until "Show all". Amounts of $100+ show as whole dollars (`moneyHtml()`)
 - **Responsive** — viewport `maximum-scale=1.0` prevents iOS auto-zoom on input focus (e.g. tapping the password field) which would otherwise persist after the keyboard closes; `text-size-adjust: 100%` on `body` prevents iOS Accessibility "Larger Text" from inflating text and overflowing the viewport (user pinch-zoom still works on iOS 10+)
 
 ### Design System
