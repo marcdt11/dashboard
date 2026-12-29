@@ -779,6 +779,41 @@
             text-align: center;
         }
 
+        /* Whole-dollar amounts and card rows are mobile only; see the 768px block */
+        .money-short, .m-row, .m-sort, .filters-toggle, .show-all {
+            display: none;
+        }
+
+        #content {
+            flex-direction: column;
+        }
+
+        .group-tabs {
+            display: flex;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            padding: 4px;
+        }
+
+        .group-tabs button {
+            flex: 1;
+            background: transparent;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 14px;
+            color: var(--text-secondary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .group-tabs button.active {
+            background: var(--accent-blue);
+            color: var(--bg-primary);
+            font-weight: 600;
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .dashboard {
@@ -818,24 +853,238 @@
                 flex-direction: column;
                 align-items: flex-start;
             }
-        }
 
-        @media (max-width: 480px) {
-            .stats-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 10px;
+            /* At-a-glance mobile layout: result first, no sideways scrolling */
+            .header {
+                margin-bottom: 16px;
+                padding-bottom: 0;
+                border-bottom: none;
             }
 
-            .filters-grid {
-                grid-template-columns: 1fr;
+            .header p, .filters-title {
+                display: none;
+            }
+
+            .filters {
+                order: 1;
+                background: none;
+                border: none;
+                padding: 0;
+                margin-bottom: 14px;
+            }
+
+            .stats-grid { order: 2; }
+            .breakdown-section { order: 3; }
+            .chart-section { order: 4; padding: 16px; }
+            .table-section { order: 5; }
+
+            .date-shortcuts {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 6px;
+                margin: 0;
+                padding: 0;
+                border: none;
+            }
+
+            .date-shortcut, .filters-toggle {
+                display: block;
+                min-height: 40px;
+                padding: 4px 2px;
+                border-radius: 10px;
+                font-size: 0.75rem;
+                line-height: 1.15;
+            }
+
+            .date-shortcut.active {
+                color: var(--bg-primary);
+                font-weight: 600;
+            }
+
+            .filters-toggle {
+                background: none;
+                border: 1px solid var(--accent-blue);
+                color: var(--accent-blue);
+                font-family: 'Outfit', sans-serif;
+                cursor: pointer;
+            }
+
+            .filters .filters-grid {
+                display: none;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+                margin-top: 14px;
+            }
+
+            .filters.open .filters-grid {
+                display: grid;
+            }
+
+            .filter-group {
+                min-width: 0;
+            }
+
+            .filter-group input {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(6, 1fr);
+                gap: 14px 8px;
+                background: var(--bg-card);
+                border: 1px solid var(--border-color);
+                border-radius: 12px;
+                padding: 16px;
+                margin-bottom: 16px;
             }
 
             .stat-card {
-                padding: 14px;
+                grid-column: span 2;
+                background: none;
+                border: none;
+                padding: 0;
             }
 
-            .stat-value {
+            .stat-card:hover {
+                transform: none;
+                box-shadow: none;
+            }
+
+            .stat-card.stat-net {
+                grid-column: 1 / -1;
+                order: -1;
+            }
+
+            .stat-card.stat-volume {
+                grid-column: span 3;
+                order: 1;
+            }
+
+            .stat-label {
+                font-size: 0.7rem;
+                margin-bottom: 2px;
+            }
+
+            .stat-net .stat-value {
+                font-size: 2.5rem;
+                line-height: 1.1;
+            }
+
+            .stat-volume .stat-value {
+                font-size: 0.95rem;
+                color: var(--text-secondary);
+            }
+
+            .money-full { display: none; }
+            .money-short { display: inline; }
+
+            .chart-container { height: 220px; }
+
+            .breakdown-section { margin-bottom: 16px; }
+            .breakdown-header, .table-header { padding: 14px 16px; }
+            .breakdown-title, .table-title { font-size: 1rem; }
+            .breakdown-header { gap: 10px; }
+            .breakdown-controls { width: 100%; }
+            .breakdown-controls > label { display: none; }
+            .group-tabs { width: 100%; }
+            .group-tabs button { padding: 10px 4px; font-size: 0.8rem; }
+
+            .m-sort {
+                display: block;
+                background: var(--bg-tertiary);
+                border: 1px solid var(--border-color);
+                border-radius: 8px;
+                max-width: 120px;
+                padding: 8px 6px;
+                color: var(--text-primary);
+                font-family: 'Outfit', sans-serif;
+                font-size: 0.8rem;
+            }
+
+            .table-info { display: none; }
+
+            /* Each table row becomes one full-width card row */
+            .breakdown-table-wrapper { max-height: none; }
+            thead, td:not(.m-row) { display: none; }
+            .breakdown-section:not(.expanded) tbody tr:nth-child(n+9) { display: none; }
+
+            .show-all:not([hidden]) {
+                display: block;
+                width: 100%;
+                padding: 14px;
+                background: none;
+                border: none;
+                border-top: 1px solid var(--border-color);
+                color: var(--accent-blue);
+                font-family: 'Outfit', sans-serif;
+                font-size: 0.85rem;
+                cursor: pointer;
+            }
+
+            td.m-row {
+                display: block;
+                padding: 12px 16px;
+                white-space: normal;
+            }
+
+            .m-line {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                gap: 12px;
+            }
+
+            .m-name {
+                min-width: 0;
+                overflow-wrap: anywhere;
+                font-size: 0.95rem;
+                font-weight: 500;
+            }
+
+            .m-net {
+                flex-shrink: 0;
+                font-family: 'JetBrains Mono', monospace;
                 font-size: 1.1rem;
+                font-weight: 600;
+            }
+
+            .m-net.positive { color: var(--accent-green); }
+            .m-net.negative { color: var(--accent-red); }
+
+            .m-sub {
+                color: var(--text-secondary);
+                font-size: 0.78rem;
+            }
+
+            .m-notes {
+                margin-top: 2px;
+                color: var(--text-secondary);
+                font-size: 0.78rem;
+                font-style: italic;
+            }
+
+            .m-track {
+                position: relative;
+                height: 6px;
+                margin: 6px 0 5px;
+            }
+
+            .m-bar {
+                position: absolute;
+                height: 100%;
+                min-width: 2px;
+            }
+
+            .m-bar.positive { background: var(--accent-green); border-radius: 0 4px 4px 0; }
+            .m-bar.negative { background: var(--accent-red); border-radius: 4px 0 0 4px; }
+
+            .m-zero {
+                position: absolute;
+                top: -2px;
+                bottom: -2px;
+                width: 1px;
+                background: var(--text-muted);
             }
         }
     </style>
@@ -878,6 +1127,7 @@
                     <button class="date-shortcut" data-range="last-30">Last 30 Days</button>
                     <button class="date-shortcut" data-range="last-90">Last 90 Days</button>
                     <button class="date-shortcut" data-range="all-time">All Time</button>
+                    <button type="button" class="filters-toggle" id="filtersToggle" aria-expanded="false">Filters</button>
                 </div>
                 <div class="filters-grid">
                     <div class="filter-group">
@@ -924,15 +1174,15 @@
 
             <!-- Stats -->
             <section class="stats-grid">
-                <div class="stat-card">
+                <div class="stat-card stat-volume">
                     <div class="stat-label">Total Buy-ins</div>
                     <div class="stat-value neutral" id="totalBuyins">$0</div>
                 </div>
-                <div class="stat-card">
+                <div class="stat-card stat-volume">
                     <div class="stat-label">Total Cashouts</div>
                     <div class="stat-value neutral" id="totalCashouts">$0</div>
                 </div>
-                <div class="stat-card">
+                <div class="stat-card stat-net">
                     <div class="stat-label">Net Profit/Loss</div>
                     <div class="stat-value" id="netProfit">$0</div>
                 </div>
@@ -968,14 +1218,21 @@
             <section class="breakdown-section">
                 <div class="breakdown-header">
                     <h2 class="breakdown-title">Performance Breakdown</h2>
+                    <select class="m-sort" id="breakdownSort" aria-label="Sort by">
+                        <option value="net:desc">Best results</option>
+                        <option value="net:asc">Worst results</option>
+                        <option value="sessions:desc">Most sessions</option>
+                        <option value="roi:desc">Highest ROI</option>
+                        <option value="winrate:desc">Highest win rate</option>
+                    </select>
                     <div class="breakdown-controls">
-                        <label for="breakdownBy">Group by:</label>
-                        <select id="breakdownBy">
-                            <option value="game">Game</option>
-                            <option value="type">Type</option>
-                            <option value="subtype">Sub-type</option>
-                            <option value="liveOnline">Online/Live</option>
-                        </select>
+                        <label>Group by:</label>
+                        <div class="group-tabs" id="breakdownTabs">
+                            <button type="button" data-group="game" class="active">Game</button>
+                            <button type="button" data-group="type">Type</button>
+                            <button type="button" data-group="subtype">Sub-type</button>
+                            <button type="button" data-group="liveOnline">Online/Live</button>
+                        </div>
                     </div>
                 </div>
                 <div class="breakdown-table-wrapper">
@@ -995,6 +1252,7 @@
                         </tbody>
                     </table>
                 </div>
+                <button type="button" class="show-all" id="breakdownShowAll" hidden></button>
             </section>
 
             <!-- Table -->
@@ -1002,6 +1260,12 @@
                 <div class="table-header">
                     <h2 class="table-title">Session History</h2>
                     <span class="table-info" id="tableInfo">Showing 0 sessions</span>
+                    <select class="m-sort" id="sessionSort" aria-label="Sort by">
+                        <option value="date:desc">Newest</option>
+                        <option value="date:asc">Oldest</option>
+                        <option value="net:desc">Biggest wins</option>
+                        <option value="net:asc">Biggest losses</option>
+                    </select>
                 </div>
                 <div class="table-wrapper">
                     <table>
@@ -1146,6 +1410,17 @@
             return num < 0 ? `-${formatted}` : formatted;
         }
 
+        // Money markup: exact on desktop, whole dollars on phones ($100 and up)
+        function moneyHtml(num, showPlus = false) {
+            const short = formatCurrency(Math.abs(num) >= 100 ? Math.round(num) : num).replace(/\.00$/, '');
+            const plus = showPlus && num > 0 ? '+' : '';
+            return `<span class="money-full">${formatCurrency(num)}</span><span class="money-short">${plus}${short}</span>`;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+        }
+
         // Parse date string (M/D/YYYY)
         function parseDate(str) {
             if (!str || str === '') return null;
@@ -1182,6 +1457,8 @@
             const normalizedCsv = csv.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
             const lines = normalizedCsv.split('\n');
             const sessions = [];
+            // Found by name: the sheet's columns have moved before
+            const notesCol = lines[0].split(',').findIndex(h => h.trim().toLowerCase() === 'notes');
 
             for (let i = 1; i < lines.length; i++) {
                 const line = lines[i];
@@ -1224,7 +1501,7 @@
                     inFor: inFor,
                     outFor: outFor,
                     net: outFor - inFor,
-                    notes: (values[10] || '').trim()
+                    notes: (values[notesCol] || '').trim()
                 });
             }
 
@@ -1339,6 +1616,7 @@
                 const startOfYear = new Date(today.getFullYear(), 0, 1);
                 document.getElementById('dateFrom').value = formatDateForInput(startOfYear);
                 document.getElementById('dateTo').value = formatDateForInput(today);
+                document.querySelector('.date-shortcut[data-range="ytd"]').classList.add('active');
             }
         }
 
@@ -1437,6 +1715,9 @@
 
             updateAvailableOptions();
 
+            const activeCount = [type, subtype, game, liveOnline].filter(v => v !== 'all').length;
+            document.getElementById('filtersToggle').textContent = activeCount ? `Filters (${activeCount})` : 'Filters';
+
             currentPage = 1;
             sortSessions();
             updateStats();
@@ -1474,11 +1755,11 @@
             const winningCount = filteredSessions.filter(s => s.net > 0).length;
             const winRate = filteredSessions.length > 0 ? (winningCount / filteredSessions.length) * 100 : 0;
 
-            document.getElementById('totalBuyins').textContent = formatCurrency(totalBuyins);
-            document.getElementById('totalCashouts').textContent = formatCurrency(totalCashouts);
+            document.getElementById('totalBuyins').innerHTML = moneyHtml(totalBuyins);
+            document.getElementById('totalCashouts').innerHTML = moneyHtml(totalCashouts);
 
             const netEl = document.getElementById('netProfit');
-            netEl.textContent = formatCurrency(net);
+            netEl.innerHTML = moneyHtml(net, true);
             netEl.className = `stat-value ${net >= 0 ? 'positive' : 'negative'}`;
 
             const roiEl = document.getElementById('roi');
@@ -1706,7 +1987,7 @@
                             },
                             ticks: {
                                 color: '#8b949e',
-                                maxTicksLimit: 10,
+                                maxTicksLimit: window.innerWidth <= 768 ? 4 : 10,
                                 maxRotation: 0
                             }
                         },
@@ -1718,7 +1999,7 @@
                             ticks: {
                                 color: '#8b949e',
                                 callback: function(value) {
-                                    return formatCurrency(value);
+                                    return formatCurrency(value).replace(/\.00$/, '');
                                 }
                             }
                         }
@@ -1747,6 +2028,17 @@
                     <td class="money">${formatCurrency(s.outFor)}</td>
                     <td class="money ${s.net >= 0 ? 'positive' : 'negative'}">${formatCurrency(s.net)}</td>
                     <td class="notes" title="${s.notes}">${s.notes || ''}</td>
+                    <td class="m-row">
+                        <div class="m-line">
+                            <span class="m-name">${escapeHtml(s.game || s.subtype || s.type || '—')}</span>
+                            <span class="m-net ${s.net >= 0 ? 'positive' : 'negative'}">${moneyHtml(s.net, true)}</span>
+                        </div>
+                        <div class="m-line m-sub">
+                            <span>${escapeHtml([formatDate(s.date), s.liveOnline, s.type].filter(Boolean).join(' · '))}</span>
+                            <span>${moneyHtml(s.inFor)} → ${moneyHtml(s.outFor)}</span>
+                        </div>
+                        ${s.notes ? `<div class="m-notes">${escapeHtml(s.notes)}</div>` : ''}
+                    </td>
                 </tr>
             `).join('');
 
@@ -1769,7 +2061,7 @@
 
         // Update breakdown table
         function updateBreakdown() {
-            const groupBy = document.getElementById('breakdownBy').value;
+            const groupBy = document.querySelector('#breakdownTabs .active').dataset.group;
             const tbody = document.getElementById('breakdownTableBody');
             
             // Group sessions by selected dimension
@@ -1818,6 +2110,12 @@
                 return 0;
             });
             
+            // Bar scale: one shared zero line, so bars compare across rows
+            const maxNet = Math.max(0, ...breakdownData.map(r => r.net));
+            const minNet = Math.min(0, ...breakdownData.map(r => r.net));
+            const span = (maxNet - minNet) || 1;
+            const zeroPct = (-minNet / span) * 100;
+
             // Render
             tbody.innerHTML = breakdownData.map(row => `
                 <tr>
@@ -1828,9 +2126,26 @@
                     <td class="money ${row.net >= 0 ? 'positive' : 'negative'}">${formatCurrency(row.net)}</td>
                     <td class="${row.roi >= 0 ? 'positive' : 'negative'}">${row.roi >= 0 ? '+' : ''}${row.roi.toFixed(1)}%</td>
                     <td>${row.winrate.toFixed(1)}%</td>
+                    <td class="m-row">
+                        <div class="m-line">
+                            <span class="m-name">${escapeHtml(row.name)}</span>
+                            <span class="m-net ${row.net >= 0 ? 'positive' : 'negative'}">${moneyHtml(row.net, true)}</span>
+                        </div>
+                        <div class="m-track">
+                            <span class="m-zero" style="left: ${zeroPct}%"></span>
+                            <span class="m-bar ${row.net >= 0 ? 'positive' : 'negative'}" style="${row.net >= 0 ? `left: ${zeroPct}%` : `right: ${100 - zeroPct}%`}; width: ${Math.abs(row.net) / span * 100}%"></span>
+                        </div>
+                        <div class="m-sub">${row.sessions.toLocaleString()} session${row.sessions === 1 ? '' : 's'} · ${Math.round(row.roi) > 0 ? '+' : ''}${Math.round(row.roi) || 0}% ROI · ${row.winrate.toFixed(0)}% won</div>
+                    </td>
                 </tr>
             `).join('');
             
+            // Phones list the first 8 groups until expanded
+            const showAll = document.getElementById('breakdownShowAll');
+            const expanded = document.querySelector('.breakdown-section').classList.contains('expanded');
+            showAll.hidden = breakdownData.length <= 8;
+            showAll.textContent = expanded ? 'Show fewer' : `Show all ${breakdownData.length}`;
+
             // Update sort indicators for breakdown table
             document.querySelectorAll('th[data-breakdown-sort]').forEach(th => {
                 th.classList.remove('sorted-asc', 'sorted-desc');
@@ -1990,7 +2305,36 @@
             });
 
             // Breakdown functionality
-            document.getElementById('breakdownBy').addEventListener('change', updateBreakdown);
+            document.querySelectorAll('#breakdownTabs button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelector('#breakdownTabs .active').classList.remove('active');
+                    btn.classList.add('active');
+                    updateBreakdown();
+                });
+            });
+
+            document.getElementById('breakdownShowAll').addEventListener('click', () => {
+                document.querySelector('.breakdown-section').classList.toggle('expanded');
+                updateBreakdown();
+            });
+
+            // Mobile sort menus and filter panel
+            document.getElementById('breakdownSort').addEventListener('change', (e) => {
+                [breakdownSortColumn, breakdownSortDirection] = e.target.value.split(':');
+                updateBreakdown();
+            });
+
+            document.getElementById('sessionSort').addEventListener('change', (e) => {
+                [sortColumn, sortDirection] = e.target.value.split(':');
+                currentPage = 1;
+                sortSessions();
+                updateTable();
+            });
+
+            document.getElementById('filtersToggle').addEventListener('click', (e) => {
+                const open = document.querySelector('.filters').classList.toggle('open');
+                e.currentTarget.setAttribute('aria-expanded', open);
+            });
 
             document.querySelectorAll('th[data-breakdown-sort]').forEach(th => {
                 th.addEventListener('click', () => {
@@ -2021,7 +2365,7 @@
                 applyFilters();
 
                 loadingEl.style.display = 'none';
-                contentEl.style.display = 'block';
+                contentEl.style.display = 'flex';
 
             } catch (err) {
                 console.error(err);

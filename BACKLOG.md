@@ -16,8 +16,11 @@
 - [x] Moved to its own repo + domain (dashboard.marctorrence.com), isolated from the public poker site
 - [x] Fixed "All proxies failed" data-load error — fetch the published sheet directly (it sends `Access-Control-Allow-Origin: *`); proxies demoted to fallback
 
+- [x] Mobile refresh: results visible at a glance, no sideways scrolling, collapsible filters, breakdown tabs with win/loss bars
+- [x] Fixed session notes never showing (dashboard read a blank column; now found by header name)
+
 ### Features (Future)
-_(none planned)_
+- Stakes breakdown and hourly rate (sheet already has Stakes and Hours columns)
 
 ### Bugs
 _(none known)_
