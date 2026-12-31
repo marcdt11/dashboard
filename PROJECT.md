@@ -46,7 +46,7 @@ domain so it is not discoverable from the public poker tools site.
 ### Features
 - **KPI Cards** — Total buy-ins, total cashouts, net profit/loss, ROI, session count, win rate, hourly rate. Hourly counts only sessions with hours logged (`hourlyRate()`)
 - **Cumulative Profit Chart** — Chart.js line chart with toggle between cumulative profit and hourly rate views
-- **Filters** — One set at the top of the page, applied to every section. Multiselect dropdowns for type, sub-type, game, stakes and online/live, plus date range inputs. Blank values show as "Not set". Dropdowns show only options available given other active filters. Select all/none controls.
+- **Filters** — One set at the top of the page, applied to every section. Multiselect dropdowns for type, sub-type, game (the venue or site), game type (NLH, PLO, Mixed; from the sheet's Variant column), stakes and online/live, plus date range inputs. Blank values show as "Not set". Dropdowns show only options available given other active filters. Select all/none controls.
 - **Performance Breakdown** — Results grouped by game, stakes, type, sub-type or online/live (tabs), sortable. In the stakes view, sessions without stakes group under their type (`groupKey()`)
 - **Details dialog** — Clicking a session or breakdown row opens one shared `<dialog>` (bottom sheet on phones). A breakdown group also lists its sessions, each of which opens with a Back button
 - **Session Table** — Paginated (25 rows), sortable, showing date, type, sub-type, game, online/live, in for, out for, net, notes.
