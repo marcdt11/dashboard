@@ -23,6 +23,7 @@
 - [x] Click a session or breakdown tile for full details
 - [x] Stakes added to the page filters, which apply to every section
 - [x] Gold accents replaced with light blue, black background kept
+- [x] Game type filter (NLH, PLO, Mixed), read from the sheet's Variant column
 
 ### Features (Future)
 _(none planned)_

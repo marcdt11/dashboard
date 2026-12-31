@@ -1298,6 +1298,13 @@
                         </div>
                     </div>
                     <div class="filter-group">
+                        <label>Game Type</label>
+                        <div class="multiselect" id="variantFilter" data-placeholder="All Game Types">
+                            <button type="button" class="multiselect-toggle">All Game Types</button>
+                            <div class="multiselect-dropdown"></div>
+                        </div>
+                    </div>
+                    <div class="filter-group">
                         <label>Stakes</label>
                         <div class="multiselect" id="stakesFilter" data-placeholder="All Stakes">
                             <button type="button" class="multiselect-toggle">All Stakes</button>
@@ -1790,6 +1797,7 @@
             buildMultiselect('typeFilter', options('type'));
             buildMultiselect('subtypeFilter', options('subtype'));
             buildMultiselect('gameFilter', options('game'));
+            buildMultiselect('variantFilter', options('variant'));
             buildMultiselect('stakesFilter', options('stakes'));
             buildMultiselect('liveOnlineFilter', options('liveOnline'));
 
@@ -1848,6 +1856,7 @@
                 type: getMultiselectValues('typeFilter'),
                 subtype: getMultiselectValues('subtypeFilter'),
                 game: getMultiselectValues('gameFilter'),
+                variant: getMultiselectValues('variantFilter'),
                 stakes: getMultiselectValues('stakesFilter'),
                 liveOnline: getMultiselectValues('liveOnlineFilter')
             };
@@ -1855,6 +1864,7 @@
                 typeFilter: 'type',
                 subtypeFilter: 'subtype',
                 gameFilter: 'game',
+                variantFilter: 'variant',
                 stakesFilter: 'stakes',
                 liveOnlineFilter: 'liveOnline'
             };
@@ -1882,6 +1892,7 @@
             const type = getMultiselectValues('typeFilter');
             const subtype = getMultiselectValues('subtypeFilter');
             const game = getMultiselectValues('gameFilter');
+            const variant = getMultiselectValues('variantFilter');
             const stakes = getMultiselectValues('stakesFilter');
             const liveOnline = getMultiselectValues('liveOnlineFilter');
 
@@ -1895,6 +1906,7 @@
                 if (type !== 'all' && !type.includes(s.type)) return false;
                 if (subtype !== 'all' && !subtype.includes(s.subtype)) return false;
                 if (game !== 'all' && !game.includes(s.game)) return false;
+                if (variant !== 'all' && !variant.includes(s.variant)) return false;
                 if (stakes !== 'all' && !stakes.includes(s.stakes)) return false;
                 if (liveOnline !== 'all' && !liveOnline.includes(s.liveOnline)) return false;
                 return true;
@@ -1902,7 +1914,7 @@
 
             updateAvailableOptions();
 
-            const activeCount = [type, subtype, game, stakes, liveOnline].filter(v => v !== 'all').length;
+            const activeCount = [type, subtype, game, variant, stakes, liveOnline].filter(v => v !== 'all').length;
             document.getElementById('filtersToggle').textContent = activeCount ? `Filters (${activeCount})` : 'Filters';
 
             currentPage = 1;
@@ -2296,7 +2308,7 @@
                 ['Sub-type', s.subtype],
                 ['Online/Live', s.liveOnline],
                 ['Stakes', s.stakes],
-                ['Variant', s.variant],
+                ['Game Type', s.variant],
                 ['Hours', s.hours > 0 && s.hours.toFixed(2)],
                 ['Hourly', rate !== null && `${signedMoney(rate)}/hr`],
                 ['Notes', s.notes]
@@ -2470,6 +2482,7 @@
                 resetMultiselect('typeFilter');
                 resetMultiselect('subtypeFilter');
                 resetMultiselect('gameFilter');
+                resetMultiselect('variantFilter');
                 resetMultiselect('stakesFilter');
                 resetMultiselect('liveOnlineFilter');
                 clearActiveDateShortcut();
